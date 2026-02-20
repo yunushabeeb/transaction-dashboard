@@ -1,9 +1,26 @@
-import React from 'react'
+import React from 'react';
 
-const TransactionSummary = () => {
+const summary = ['totalCredits', 'totalDebits', 'Net Balance'];
+const TransactionSummary = ({
+  totalCredits,
+  totalDebits,
+  netBalance,
+}: {
+  totalCredits: string;
+  totalDebits: string;
+  netBalance: string;
+}) => {
   return (
-    <div>TransactionSummary</div>
-  )
-}
+    <div>
+      {summary.map((title) => (
+        <section key={title}>
+          <h5>{title}</h5>
 
-export default TransactionSummary
+          <p></p>
+        </section>
+      ))}
+    </div>
+  );
+};
+
+export default TransactionSummary;
